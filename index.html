@@ -13,6 +13,11 @@
     <meta http-equiv="Cross-Origin-Embedder-Policy" content="unsafe-none" />
     <title>CogniDoc - Privacy-First AI Document Assistant</title>
     <meta name="description" content="CogniDoc is a privacy-first AI document assistant that runs open-source models in your browser. Upload, analyze, and chat with your documents completely locally." />
+    <script>
+      // Force light theme before React loads
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+    </script>
   </head>
   <body>
     <div id="root"></div>

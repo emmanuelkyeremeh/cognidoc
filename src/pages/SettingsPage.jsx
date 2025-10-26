@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTheme } from "../contexts/ThemeContext";
 import { Button } from "../components/ui/button";
 import {
   Card,
@@ -18,8 +17,6 @@ import {
   User,
   Shield,
   Cpu,
-  Moon,
-  Sun,
   Trash2,
   Download,
   Settings as SettingsIcon,
@@ -30,7 +27,6 @@ import { toast } from "sonner";
 
 export default function SettingsPage() {
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
   const [isClearing, setIsClearing] = useState(false);
 
   // Get username from localStorage
@@ -272,39 +268,6 @@ export default function SettingsPage() {
 
             {/* Sidebar */}
             <div className="space-y-6">
-              {/* Theme Settings */}
-              <Card className="bg-white/70 backdrop-blur-sm border-slate-200/50">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    {theme === "dark" ? (
-                      <Moon className="w-5 h-5" />
-                    ) : (
-                      <Sun className="w-5 h-5" />
-                    )}
-                    Appearance
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Button
-                    onClick={toggleTheme}
-                    variant="outline"
-                    className="w-full"
-                  >
-                    {theme === "dark" ? (
-                      <>
-                        <Sun className="w-4 h-4 mr-2" />
-                        Switch to Light
-                      </>
-                    ) : (
-                      <>
-                        <Moon className="w-4 h-4 mr-2" />
-                        Switch to Dark
-                      </>
-                    )}
-                  </Button>
-                </CardContent>
-              </Card>
-
               {/* Data Management */}
               <Card className="bg-white/70 backdrop-blur-sm border-slate-200/50">
                 <CardHeader>
